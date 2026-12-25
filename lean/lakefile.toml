@@ -1,0 +1,26 @@
+name = "FlatBuffersCodeCert"
+version = "1.0.0"
+defaultTargets = ["FlatBuffersCodeCert", "Challenge", "VerifyAxioms", "emit_golden_vectors"]
+
+moreLeanArgs = ["-DwarningAsError=true", "-Dwarn.sorry=true"]
+
+[[lean_lib]]
+name = "Vendor"
+roots = ["Vendor.ConstellationCoreSingle"]
+
+[[lean_lib]]
+name = "FlatBuffersCodeCert"
+roots = ["FlatBuffersCodeCert"]
+globs = ["FlatBuffersCodeCert", "FlatBuffersCodeCert.Spec.+", "FlatBuffersCodeCert.Proofs.+", "FlatBuffersCodeCert.BugInjection.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "VerifyAxioms"
+roots = ["VerifyAxioms"]
+
+[[lean_exe]]
+name = "emit_golden_vectors"
+root = "EmitGoldenVectors"

@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "FlatBuffersCodeCert: Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Real-Code Formal Verification Suite for google/flatbuffers (v26.12.11)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `google/flatbuffers` pinned
+    read-only at release tag `v26.12.11` (commit `2dd7856f43061de02fae4f41470149fe108dd1b8`,
+    `Apache-2.0`). Consumes verbatim vendored `ConstellationCore v1.7.0` across 7/13 core pillars
+    (`MemLayout`, `ByteSec`, `BugCert`, `Protocol`, `WireJson`, `CertComb`, `PairwiseWitness` plus
+    `CryptoPrim.POW32`; 37 canon references) to formalize eight already-patched FlatBuffers/FlexBuffers
+    verifier and builder bug classes (`H1`–`H8`) plus two structural mutants (`M1` vtable start
+    alignment, `M2` FlexBuffers `FBT_STRING` `VerifyTerminator`). Across 47 positive Pure-Init
+    Lean modules under `lean/` (`lake_dir = "lean"`, 46 project-owned + 1 verbatim vendored
+    `ConstellationCoreSingle.lean`, 111/111 Lake jobs), proves 102 audited project-owned public
+    theorems (82 zero-axiom `[]`, 20 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`) plus 344
+    vendored canon theorems (446 public theorems total), restates 25 anonymous headline examples
+    with 44 `#guard_msgs` axiom pins (`28 []`, `16 [propext]`) in `lean/Challenge.lean`, refutes
+    8/8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`), verifies 200/200
+    Lean-emitted golden vectors bit-for-bit against live header-only C++17 ASan+UBSan
+    `google/flatbuffers@v26.12.11` (`100` accept + `100` reject, `agreement_rate = 1.0`,
+    `pearson_r = 1.0`, `max_abs_drift = 0.0`, `PASS_EXACT_PARITY`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`,
+    0 `extern "C"`), catches 10/10 historical and mutant reversions in isolated
+    `TemporaryDirectory()` runs (`live_repo_unchanged = true`), and enforces an Anti-Goodhart
+    Dual-TCB Tier-1 boundary of 2.1470% (92 / 4,285 project-owned LOC excluding 4,806 code LOC
+    vendored canon; 9,091 full-repo LOC, full-repo ratio 1.0120%, 0-LOC delta vs `rc trust-audit
+    boundary` with `boundary_loc = 0`). Independently replayable across 5/5 Lean 4 kernels.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N30"
+    - "68P05"
+
+sources:
+  - title: "google/flatbuffers: Memory Efficient Serialization Library (tag v26.12.11, commit 2dd7856f43061de02fae4f41470149fe108dd1b8)"
+    authors:
+      - "FlatBuffers Contributors"
+    id: "https://github.com/google/flatbuffers/tree/v26.12.11"
+    type: "software"
+    location: "include/flatbuffers/verifier.h, include/flatbuffers/flexbuffers.h, include/flatbuffers/flatbuffer_builder.h, include/flatbuffers/table.h, include/flatbuffers/vector.h, include/flatbuffers/vector_downward.h, include/flatbuffers/base.h, include/flatbuffers/buffer.h, include/flatbuffers/string.h"
+    relationship: "formalizes"
+    license: "Apache-2.0"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream release tag v26.12.11 (31 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json). All 10 invariants H1-H8 and M1-M2 achieve 200/200 live C++17 ASan+UBSan parity with PASS_EXACT_PARITY and CLEAR_PUBLIC_PATCHED_UPSTREAM."
+  - title: "ConstellationCore v1.7.0: Shared Pure-Init Lean 4 Verification Canon (MemLayout, ByteSec, BugCert, Protocol, WireJson, CertComb, PairwiseWitness)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25640207"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (265,672 B, 5,968 raw lines / 4,806 stripped code LOC, 344 public canon theorems, commit d00eb2c0aca2a04f1b5ab0b9f749cb799605fb4e, SHA-256 f1261bfb6b39d71161e673a1c447171d803416b15adb33073d1473a6ceac169b, Concept DOI 10.5281/zenodo.25448872), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25448872"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.7.0 across 7/13 core pillars (MemLayout, ByteSec, BugCert,
+      Protocol, WireJson, CertComb, PairwiseWitness plus CryptoPrim.POW32; 37 canon references).
+  - id: "https://doi.org/10.5281/zenodo.25552920"
+    relationship: "other"
+    note: >-
+      Companion C++20 ASan+UBSan real-code formal verification campaign (LlamaCppCodeCert) in
+      the @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25638771"
+    relationship: "other"
+    note: >-
+      Companion Rust+C-FFI QUIC/HTTP/3 real-code formal verification campaign (QuicheCodeCert)
+      in the @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`), `#guard_msgs` exact axiom pinning,
+        8/8 lowercase failing negative controls (`lean/neg/neg_*.lean`), header-only WSL2 Ubuntu
+        `clang++ -std=c++17 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror` live
+        golden-vector parity (200 vectors driving `google/flatbuffers@v26.12.11`, 0 `extern "C"`),
+        10/10 `BugInjection/` machine-checked disproofs, isolated TempDir C++17 CVE-reintroduction
+        runner (`patches/`, `scripts/run_cve_reintro.py`, `scripts/trust_audit.py`), and Z3 pre-lock
+      cost:
+        hardware: "CPU-only Lean 4.37.0 + WSL2 clang++ 18.1.3 ASan+UBSan verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Lean 4.37.0 proofs, BugInjection disproofs, negative controls, live C++17
+    ASan+UBSan parity checks, and isolated TempDir CVE-reintroduction runs were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by Google LLC, Google DeepMind, Alphabet Inc., or the FlatBuffers
+    maintainers.
+
+status:
+  scope: >-
+    Covers 47 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 46
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean` v1.7.0; 111/111
+    Lake jobs, 0 `sorry`, 0 Mathlib), 8 lowercase failing negative controls (`lean/neg/neg_01..08.lean`),
+    10 surgical historical and mutant unified C++17 header diffs (`patches/{H1..H8,M1,M2}.diff`),
+    and a live header-only C++17 ASan+UBSan parity and witness oracle (`cpp_harness/golden_vectors_parity.cpp`,
+    0 `extern "C"`). `lean/VerifyAxioms.lean` audits all 102 project-owned public theorems
+    (82 zero-axiom `[]`, 20 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`; plus 344 vendored
+    canon = 446 public theorems total). `lean/Challenge.lean` restates 25 anonymous headline
+    examples and axiom-pins 44 headline theorems (28 zero-axiom `[]`, 16 `[propext]`, 0
+    `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`, 0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "FlatBuffersCodeCert.Proofs.VtableOffsetBounds.fbVerifyVtableClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/VtableOffsetBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.VtableOffsetBounds.fbVerifyVtableAlignClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/VtableOffsetBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.VtableOffsetBounds.fbVtableField_subwindow_safe"
+      file: "lean/FlatBuffersCodeCert/Proofs/VtableOffsetBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.VtableOffsetBounds.fbTableVtableSubwindowOk_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/VtableOffsetBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.VtableOffsetBounds.fbVerifyOffsetsClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/VtableOffsetBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.ComplexityVectorBounds.fbComplexitySysClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/ComplexityVectorBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.ComplexityVectorBounds.fbComplexitySysClean_tables_mono"
+      file: "lean/FlatBuffersCodeCert/Proofs/ComplexityVectorBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.ComplexityVectorBounds.fbCheckComplexityClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/ComplexityVectorBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.ComplexityVectorBounds.fbVerifyVectorClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/ComplexityVectorBounds.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.StringFlexVerifier.fbVerifyKeyClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/StringFlexVerifier.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.StringFlexVerifier.fbNulStringKeyClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/StringFlexVerifier.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.StringFlexVerifier.fbFlexByteWidthValid_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/StringFlexVerifier.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.StringFlexVerifier.fbVerifyFlexClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/StringFlexVerifier.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.StringFlexVerifier.fbFlexStringTermClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/StringFlexVerifier.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.RootPrefixBuilder.fbVerifyRootClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/RootPrefixBuilder.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.RootPrefixBuilder.fbSizePrefix_partition_safe"
+      file: "lean/FlatBuffersCodeCert/Proofs/RootPrefixBuilder.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.RootPrefixBuilder.fbBuilderFinishSysClean_safe"
+      file: "lean/FlatBuffersCodeCert/Proofs/RootPrefixBuilder.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.RootPrefixBuilder.fbBuilderHeadroomClean_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/RootPrefixBuilder.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.RootPrefixBuilder.fbBuilder_aligned_spans_disjoint"
+      file: "lean/FlatBuffersCodeCert/Proofs/RootPrefixBuilder.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.RootPrefixBuilder.fbBuilder_reserved_align_mono"
+      file: "lean/FlatBuffersCodeCert/Proofs/RootPrefixBuilder.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.flatbuffers_all_ten_tier1_specs_hold"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.antiGoodhart_dual_tcb_dominance"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.antiGoodhart_gaming_refuted"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.fbBatchVtableZip_sound"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.fbWirePrefix_and_ident_hygiene"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.fbWitnessIds_pairwise_distinct"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Proofs.Compositional.fbCampaignSlots_all_pass"
+      file: "lean/FlatBuffersCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Spec.VectorSchema.allGoldenVectors_length"
+      file: "lean/FlatBuffersCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Spec.VectorSchema.allGoldenVectors_accept_count"
+      file: "lean/FlatBuffersCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Spec.VectorSchema.allGoldenVectors_reject_count"
+      file: "lean/FlatBuffersCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.Spec.VectorSchema.allGoldenVectors_self_parity_200"
+      file: "lean/FlatBuffersCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H1.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H2.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H3.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H4.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H5.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H5.h5_clause2_key_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H6.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H7.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H7/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H8.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H8/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Historical.H8.h8_clause2_double_finish_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Historical/H8/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Mutants.M1.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Mutants/M1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.Mutants.M2.buggy_not_safe"
+      file: "lean/FlatBuffersCodeCert/BugInjection/Mutants/M2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FlatBuffersCodeCert.BugInjection.all_ten_reversions_disproved"
+      file: "lean/FlatBuffersCodeCert/BugInjection/All.lean"
+      sorry_count: 0

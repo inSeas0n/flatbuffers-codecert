@@ -1,0 +1,12 @@
+--- a/include/flatbuffers/verifier.h
++++ b/include/flatbuffers/verifier.h
+@@ -191,7 +191,8 @@
+     const auto vtableo =
+         tableo - static_cast<size_t>(ReadScalar<soffset_t>(table));
+     // Check the vtable size field, then check vtable fits in its entirety.
+-    if (!(VerifyComplexity() && Verify<voffset_t>(vtableo) &&
++    // MUTANT M1: drop 2-byte vtableo VerifyAlignment in VerifyTableStart.
++    if (!(VerifyComplexity() && Verify(vtableo, sizeof(voffset_t)) &&
+           VerifyAlignment(ReadScalar<voffset_t>(buf_ + vtableo),
+                           sizeof(voffset_t))))
+       return false;

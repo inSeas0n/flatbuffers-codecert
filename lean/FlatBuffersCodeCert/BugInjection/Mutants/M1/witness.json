@@ -1,0 +1,18 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "M1",
+  "category": "Mutants",
+  "advisory_id": "FLATBUFFERS-MUT-M1",
+  "pr_ref": "Structural Mutant M1 (VerifyTableStart vtable alignment)",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/verifier.h"
+  ],
+  "patch": "patches/M1.diff",
+  "patch_sha256": "7ab0b017c498f3001c74960834839296bd0cb9f0076ad0ec1d6580bce42acb63",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Mutants.M1.buggy_not_safe",
+  "expected_witness_token": "WITNESS_M1_VTABLE_ALIGN_BYPASS",
+  "description": "Mutant M1: weaken Verify<voffset_t>(vtableo) to unaligned Verify(vtableo, sizeof(voffset_t)) in VerifyTableStart (include/flatbuffers/verifier.h)."
+}

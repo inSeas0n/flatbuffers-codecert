@@ -1,0 +1,19 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "H5",
+  "category": "Historical",
+  "advisory_id": "FB-PR-9072-7438",
+  "pr_ref": "PR #9072 (a6979fe14a) / PR #7438",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/verifier.h",
+    "include/flatbuffers/flexbuffers.h"
+  ],
+  "patch": "patches/H5.diff",
+  "patch_sha256": "612509345649a9a372207e424b6881a8829dcaaff2d5a6e5b1c2d399bc03a651",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Historical.H5.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H5_UNTERMINATED_STRING_OR_KEY",
+  "description": "Revert VerifyString NUL terminator check (verifier.h) and invert FlexBuffers VerifyKey EOF return (PR #9072, flexbuffers.h)."
+}

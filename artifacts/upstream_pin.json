@@ -1,0 +1,212 @@
+{
+  "schema_version": "flatbuffers-upstream-pin-v1",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "tag": "v26.12.11",
+  "annotated_tag_sha": "3e3c9f77c0faa1116c93b87c7083d68c014b0c8c",
+  "version": "26.12.11",
+  "commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "license": "Apache-2.0",
+  "checkout_path": "third_party/flatbuffers",
+  "lf_canonical": true,
+  "verified_core_headers": [
+    "include/flatbuffers/verifier.h",
+    "include/flatbuffers/flexbuffers.h",
+    "include/flatbuffers/flatbuffer_builder.h",
+    "include/flatbuffers/table.h",
+    "include/flatbuffers/vector.h",
+    "include/flatbuffers/vector_downward.h",
+    "include/flatbuffers/base.h",
+    "include/flatbuffers/buffer.h",
+    "include/flatbuffers/string.h"
+  ],
+  "file_sha256": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/flatbuffers/allocator.h": "9ac3f3659ff1e5ff1b2be6166f08490d16f67b1e87d2e70ef87c3fd5d2689caf",
+    "include/flatbuffers/array.h": "52ce6c281fb542bfceaf704a0ab51383afff34bd89585980dc6cc086dece807f",
+    "include/flatbuffers/base.h": "05592c8ee3956086c8561eb0a2704fcc77f2279da9f0e5dac2e61243b73a50ce",
+    "include/flatbuffers/buffer.h": "8506628aa30e1c4768079eaceb4e46292ecae82b6adf6513302d3b5316547f6c",
+    "include/flatbuffers/buffer_ref.h": "db4c627e3bfb728273ea36e65fa0f97c70c9911abc8799797893f986f0c68286",
+    "include/flatbuffers/code_generator.h": "1228ff55171cbc68d78396d1219fa4ec9ee08a55b5982671dff955c5c2ee00d9",
+    "include/flatbuffers/code_generators.h": "822bad303d1c40038c6df8b35493fabd94092360c1da0ba136f61218a11a5fcf",
+    "include/flatbuffers/default_allocator.h": "9532a571b57f5f0c1763fe6f6f90121b46ce20a8f3d6b53b22645bb8f2716c7f",
+    "include/flatbuffers/detached_buffer.h": "d34758c25713bebc10e31f4a591d38485413f16942b3650245b3371a0cdcd4cf",
+    "include/flatbuffers/file_manager.h": "76c1668378943972090d48785e39a20108203d975c3c9575c90aa03b72c33c7f",
+    "include/flatbuffers/flatbuffer_builder.h": "d44711560c9437febc2b4ccff4845a574f0b6fff29f9e9cb773b40a108d8859f",
+    "include/flatbuffers/flatbuffers.h": "3b0356a9ad9a89a703069a1c9a23cfa81234db45e9253b135bf0a9c2788f7f81",
+    "include/flatbuffers/flatc.h": "ee30bd369ec43796741106d0f6eeaa9061c92cb7a9c02ea0d4f0d3b0fe10b270",
+    "include/flatbuffers/flex_flat_util.h": "f39974e56fafd17eeab1dcdf632fc773777f0062cb226d7c8f303d5477e7231f",
+    "include/flatbuffers/flexbuffers.h": "df65e3dd09ecac7483369505be473728babccf65fdee5b6f8aa6206bda4ab87f",
+    "include/flatbuffers/grpc.h": "15f2d761cf0d23b8564b4eac96a6fbc3ef73a449b1c799b493b305aa7210a3a9",
+    "include/flatbuffers/hash.h": "f497d227cf4005461df95eb982e86dbfcc501600184abe9c6133d254a7933056",
+    "include/flatbuffers/idl.h": "01f5deab7d946ccd7736c5a62ff9d0bdd7414ba865facf410d3b28b18e8d047b",
+    "include/flatbuffers/minireflect.h": "4b38cf7fc88c476801ce483b0b930f290fcadb5d68e28dfa770e5b26e591f2f8",
+    "include/flatbuffers/reflection.h": "35d837d9d552f2a6daf8978fbfc381dbef4e13fddb7d79c4f96fa04fe373a88f",
+    "include/flatbuffers/reflection_generated.h": "a73e1ac2b09fa1290694dc5302be7bcce815a041b9451bfa60251d666355b938",
+    "include/flatbuffers/registry.h": "7ce13bf8f4a1884633fd35eb747b9b97c50508d5305868ea4cde677d3580e02b",
+    "include/flatbuffers/stl_emulation.h": "f39f906a2f361fee174d5c8749bf631fd56138351e5be8ff63e2d5f1f57613a7",
+    "include/flatbuffers/string.h": "cc2f7d40f2d5613a0932e63d686aea68cde79f8eb4370476361b219b979f5a53",
+    "include/flatbuffers/struct.h": "7efdabf43a53fd2a96382b08745c58832e80be9606c1e8c0b62849e56c5f8e9f",
+    "include/flatbuffers/table.h": "021f320da27aa7c073950235066b9a6bfc81883f3f171a3eae4ac28f129dd18b",
+    "include/flatbuffers/util.h": "2727464874a76f875aa2e0eea0d4a960fdcaa061a5a4f1e9af6f9843e8fac566",
+    "include/flatbuffers/vector.h": "043136dc408e322c8b0d2968c139dc7095005711c7ca9bf47a68f9c7c909e50f",
+    "include/flatbuffers/vector_downward.h": "7f687fdb661f4c1be09223d6e416e042b139ff1748b5a215cb9864c56f9f3be2",
+    "include/flatbuffers/verifier.h": "d7fbf583019088983af684e7d00cbfda23b759093c6501f850c1c33400559b5a"
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "include/flatbuffers/allocator.h",
+      "sha256": "9ac3f3659ff1e5ff1b2be6166f08490d16f67b1e87d2e70ef87c3fd5d2689caf",
+      "bytes": 2588
+    },
+    {
+      "path": "include/flatbuffers/array.h",
+      "sha256": "52ce6c281fb542bfceaf704a0ab51383afff34bd89585980dc6cc086dece807f",
+      "bytes": 9117
+    },
+    {
+      "path": "include/flatbuffers/base.h",
+      "sha256": "05592c8ee3956086c8561eb0a2704fcc77f2279da9f0e5dac2e61243b73a50ce",
+      "bytes": 17516
+    },
+    {
+      "path": "include/flatbuffers/buffer.h",
+      "sha256": "8506628aa30e1c4768079eaceb4e46292ecae82b6adf6513302d3b5316547f6c",
+      "bytes": 8144
+    },
+    {
+      "path": "include/flatbuffers/buffer_ref.h",
+      "sha256": "db4c627e3bfb728273ea36e65fa0f97c70c9911abc8799797893f986f0c68286",
+      "bytes": 1512
+    },
+    {
+      "path": "include/flatbuffers/code_generator.h",
+      "sha256": "1228ff55171cbc68d78396d1219fa4ec9ee08a55b5982671dff955c5c2ee00d9",
+      "bytes": 3048
+    },
+    {
+      "path": "include/flatbuffers/code_generators.h",
+      "sha256": "822bad303d1c40038c6df8b35493fabd94092360c1da0ba136f61218a11a5fcf",
+      "bytes": 8287
+    },
+    {
+      "path": "include/flatbuffers/default_allocator.h",
+      "sha256": "9532a571b57f5f0c1763fe6f6f90121b46ce20a8f3d6b53b22645bb8f2716c7f",
+      "bytes": 2380
+    },
+    {
+      "path": "include/flatbuffers/detached_buffer.h",
+      "sha256": "d34758c25713bebc10e31f4a591d38485413f16942b3650245b3371a0cdcd4cf",
+      "bytes": 3266
+    },
+    {
+      "path": "include/flatbuffers/file_manager.h",
+      "sha256": "76c1668378943972090d48785e39a20108203d975c3c9575c90aa03b72c33c7f",
+      "bytes": 1909
+    },
+    {
+      "path": "include/flatbuffers/flatbuffer_builder.h",
+      "sha256": "d44711560c9437febc2b4ccff4845a574f0b6fff29f9e9cb773b40a108d8859f",
+      "bytes": 63212
+    },
+    {
+      "path": "include/flatbuffers/flatbuffers.h",
+      "sha256": "3b0356a9ad9a89a703069a1c9a23cfa81234db45e9253b135bf0a9c2788f7f81",
+      "bytes": 10995
+    },
+    {
+      "path": "include/flatbuffers/flatc.h",
+      "sha256": "ee30bd369ec43796741106d0f6eeaa9061c92cb7a9c02ea0d4f0d3b0fe10b270",
+      "bytes": 4035
+    },
+    {
+      "path": "include/flatbuffers/flex_flat_util.h",
+      "sha256": "f39974e56fafd17eeab1dcdf632fc773777f0062cb226d7c8f303d5477e7231f",
+      "bytes": 1249
+    },
+    {
+      "path": "include/flatbuffers/flexbuffers.h",
+      "sha256": "df65e3dd09ecac7483369505be473728babccf65fdee5b6f8aa6206bda4ab87f",
+      "bytes": 68292
+    },
+    {
+      "path": "include/flatbuffers/grpc.h",
+      "sha256": "15f2d761cf0d23b8564b4eac96a6fbc3ef73a449b1c799b493b305aa7210a3a9",
+      "bytes": 9968
+    },
+    {
+      "path": "include/flatbuffers/hash.h",
+      "sha256": "f497d227cf4005461df95eb982e86dbfcc501600184abe9c6133d254a7933056",
+      "bytes": 3634
+    },
+    {
+      "path": "include/flatbuffers/idl.h",
+      "sha256": "01f5deab7d946ccd7736c5a62ff9d0bdd7414ba865facf410d3b28b18e8d047b",
+      "bytes": 47926
+    },
+    {
+      "path": "include/flatbuffers/minireflect.h",
+      "sha256": "4b38cf7fc88c476801ce483b0b930f290fcadb5d68e28dfa770e5b26e591f2f8",
+      "bytes": 13780
+    },
+    {
+      "path": "include/flatbuffers/reflection.h",
+      "sha256": "35d837d9d552f2a6daf8978fbfc381dbef4e13fddb7d79c4f96fa04fe373a88f",
+      "bytes": 22134
+    },
+    {
+      "path": "include/flatbuffers/reflection_generated.h",
+      "sha256": "a73e1ac2b09fa1290694dc5302be7bcce815a041b9451bfa60251d666355b938",
+      "bytes": 59052
+    },
+    {
+      "path": "include/flatbuffers/registry.h",
+      "sha256": "7ce13bf8f4a1884633fd35eb747b9b97c50508d5305868ea4cde677d3580e02b",
+      "bytes": 4518
+    },
+    {
+      "path": "include/flatbuffers/stl_emulation.h",
+      "sha256": "f39f906a2f361fee174d5c8749bf631fd56138351e5be8ff63e2d5f1f57613a7",
+      "bytes": 19148
+    },
+    {
+      "path": "include/flatbuffers/string.h",
+      "sha256": "cc2f7d40f2d5613a0932e63d686aea68cde79f8eb4370476361b219b979f5a53",
+      "bytes": 2197
+    },
+    {
+      "path": "include/flatbuffers/struct.h",
+      "sha256": "7efdabf43a53fd2a96382b08745c58832e80be9606c1e8c0b62849e56c5f8e9f",
+      "bytes": 1581
+    },
+    {
+      "path": "include/flatbuffers/table.h",
+      "sha256": "021f320da27aa7c073950235066b9a6bfc81883f3f171a3eae4ac28f129dd18b",
+      "bytes": 9602
+    },
+    {
+      "path": "include/flatbuffers/util.h",
+      "sha256": "2727464874a76f875aa2e0eea0d4a960fdcaa061a5a4f1e9af6f9843e8fac566",
+      "bytes": 26963
+    },
+    {
+      "path": "include/flatbuffers/vector.h",
+      "sha256": "043136dc408e322c8b0d2968c139dc7095005711c7ca9bf47a68f9c7c909e50f",
+      "bytes": 14430
+    },
+    {
+      "path": "include/flatbuffers/vector_downward.h",
+      "sha256": "7f687fdb661f4c1be09223d6e416e042b139ff1748b5a215cb9864c56f9f3be2",
+      "bytes": 8699
+    },
+    {
+      "path": "include/flatbuffers/verifier.h",
+      "sha256": "d7fbf583019088983af684e7d00cbfda23b759093c6501f850c1c33400559b5a",
+      "bytes": 13516
+    }
+  ]
+}

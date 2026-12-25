@@ -1,0 +1,25 @@
+[project]
+name = "flatbuffers-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 & C++17 ASan+UBSan real-code formal verification suite for google/flatbuffers@v26.12.11"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Jordan D. Endres", email = "jdendres93@gmail.com" },
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.ty.environment]
+extra-paths = ["scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

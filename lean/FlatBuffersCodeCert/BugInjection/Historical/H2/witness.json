@@ -1,0 +1,18 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "H2",
+  "category": "Historical",
+  "advisory_id": "CVE-2026-116734-CLASS",
+  "pr_ref": "PR #7304 / PR #7438 / CVE-2026-116734 class",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/verifier.h"
+  ],
+  "patch": "patches/H2.diff",
+  "patch_sha256": "ada72f29c91f2c5a2ef4f993e6e1941544328a4444af3e01f6e781fac15d0394",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Historical.H2.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H2_UOFFSET_WRAPAROUND",
+  "description": "Revert non-negative soffset_t cast guard and introduce 32-bit uoffset_t wrap-around in VerifyOffset (include/flatbuffers/verifier.h)."
+}

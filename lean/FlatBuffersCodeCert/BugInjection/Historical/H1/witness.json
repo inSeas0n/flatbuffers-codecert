@@ -1,0 +1,18 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "H1",
+  "category": "Historical",
+  "advisory_id": "FB-PR-7018-7438",
+  "pr_ref": "PR #7018 / PR #7438 / Issue #8957",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/verifier.h"
+  ],
+  "patch": "patches/H1.diff",
+  "patch_sha256": "ce854ba360ad1a0eddff43b92f8d83ea51009bd2c65385b99c5fb872fb5ffec3",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Historical.H1.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H1_VTABLE_OOB_SIZE",
+  "description": "Revert Verify(vtableo, vsize) full vtable bounds check in VerifyTableStart (include/flatbuffers/verifier.h)."
+}

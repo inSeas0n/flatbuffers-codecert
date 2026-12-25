@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use FlatBuffersCodeCert or its BugInjection disproof and live C++17 ASan+UBSan parity suite, please cite it as below."
+type: software
+title: "FlatBuffersCodeCert: Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Real-Code Formal Verification Suite for google/flatbuffers (v26.12.11)"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/flatbuffers-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "flatbuffers"
+  - "flexbuffers"
+  - "C++17"
+  - "ASan"
+  - "UBSan"
+  - "zero-copy serialization"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting google/flatbuffers tag v26.12.11
+  (commit 2dd7856f43061de02fae4f41470149fe108dd1b8, Apache-2.0) across eight already-patched
+  verifier, FlexBuffers, and FlatBufferBuilder bug classes (H1-H8) plus two structural mutants
+  (M1 vtable start alignment, M2 FlexBuffers FBT_STRING VerifyTerminator). Consumes verbatim
+  vendored ConstellationCore v1.7.0 across 7/13 core pillars (MemLayout, ByteSec, BugCert,
+  Protocol, WireJson, CertComb, PairwiseWitness; 37 canon refs), proving 102 audited project-owned
+  public theorems (82 zero-axiom [], 20 [propext], 0 Classical.choice, 0 Quot.sound) plus 344
+  vendored canon theorems (446 public theorems total), 25 anonymous Challenge.lean restatements
+  with 44 #guard_msgs axiom pins (28 [], 16 [propext]), 8/8 lowercase failing negative controls,
+  200/200 live header-only C++17 ASan+UBSan parity vectors (100 accept + 100 reject, r = 1.0,
+  max_abs_drift = 0.0, PASS_EXACT_PARITY, 0 extern "C"), 10/10 isolated TempDir CVE-reintroduction
+  kills (live_repo_unchanged = true), and an Anti-Goodhart Dual-TCB Tier-1 boundary of 2.1470%
+  (92 / 4,285 project-owned LOC; 1.0120% across 9,091 full-repo LOC including 4,806 code LOC
+  vendored canon; 0-LOC delta vs rc trust-audit boundary). Independent personal research by
+  Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed
+  by, or sponsored by Google LLC, Google DeepMind, Alphabet Inc., or the FlatBuffers maintainers.

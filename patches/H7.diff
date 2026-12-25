@@ -1,0 +1,22 @@
+--- a/include/flatbuffers/verifier.h
++++ b/include/flatbuffers/verifier.h
+@@ -204,7 +204,7 @@
+     // Buffers have to be of some size to be valid. The reason it is a runtime
+     // check instead of static_assert, is that nested flatbuffers go through
+     // this call and their size is determined at runtime.
+-    if (!Check(size_ >= FLATBUFFERS_MIN_BUFFER_SIZE)) return false;
++    // REVERTED H7 Clause 2 (PR #7957): omit FLATBUFFERS_MIN_BUFFER_SIZE check.
+ 
+     // If an identifier is provided, check that we have a buffer
+     if (identifier && !Check((size_ >= 2 * sizeof(flatbuffers::uoffset_t) &&
+@@ -255,9 +255,7 @@
+   template <typename T, typename SizeT = uoffset_t>
+   bool VerifySizePrefixedBuffer(const char* const identifier) {
+     return Verify<SizeT>(0U) &&
+-           // Ensure the prefixed size is within the bounds of the provided
+-           // length.
+-           Check(ReadScalar<SizeT>(buf_) + sizeof(SizeT) <= size_) &&
++           // REVERTED H7 Clause 1 (PR #7440): omit prefixed-size bounds check.
+            VerifyBufferFromStart<T>(identifier, sizeof(SizeT));
+   }
+ 

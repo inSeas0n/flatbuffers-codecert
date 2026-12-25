@@ -1,0 +1,24 @@
+--- a/include/flatbuffers/flexbuffers.h
++++ b/include/flatbuffers/flexbuffers.h
+@@ -1916,8 +1916,8 @@
+     auto packed_type = PACKED_TYPE;                             \
+     auto existing = (*reuse_tracker_)[P - buf_];                \
+     if (existing == packed_type) return true;                   \
+-    /* Fail verification if already set with different type! */ \
+-    if (!Check(existing == 0)) return false;                    \
++    /* REVERTED H6 Clause 2: allow conflicting-type reuse! */   \
++    (void)existing;                                             \
+     (*reuse_tracker_)[P - buf_] = packed_type;                  \
+   }
+ 
+@@ -1926,7 +1926,9 @@
+     // here, both with simple nesting checks, and the reuse tracker if on.
+     depth_++;
+     num_vectors_++;
+-    if (!Check(depth_ <= max_depth_ && num_vectors_ <= max_vectors_))
++    // REVERTED H6 Clause 1: omit depth_ <= max_depth_ recursion ceiling.
++    (void)max_depth_;
++    if (!Check(num_vectors_ <= max_vectors_))
+       return false;
+     auto size_byte_width = r.byte_width_;
+     if (!VerifyBeforePointer(p, size_byte_width)) return false;

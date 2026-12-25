@@ -1,0 +1,16 @@
+{
+  "schema_version": "flatbuffers-live-audit-v1",
+  "repo_root": ".",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "checkout_present": true,
+  "commit_matches": true,
+  "pinned_files_checked": 31,
+  "pin_mismatches": [],
+  "pin_verified": true,
+  "parity_report_ok": true,
+  "auto_embargo_latched": false,
+  "zero_day_embargo_triggered": false,
+  "embargo_status": "CLEAR_PUBLIC_PATCHED_UPSTREAM"
+}

@@ -1,0 +1,12 @@
+--- a/include/flatbuffers/verifier.h
++++ b/include/flatbuffers/verifier.h
+@@ -286,7 +286,8 @@
+   bool VerifyComplexity() {
+     depth_++;
+     num_tables_++;
+-    return Check(depth_ <= opts_.max_depth && num_tables_ <= opts_.max_tables);
++    // REVERTED H3: omit num_tables_ <= opts_.max_tables ceiling (DAG bomb DoS).
++    return Check(depth_ <= opts_.max_depth);
+   }
+ 
+   // Called at the end of a table to pop the depth count.

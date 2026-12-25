@@ -1,0 +1,18 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "M2",
+  "category": "Mutants",
+  "advisory_id": "FLATBUFFERS-MUT-M2",
+  "pr_ref": "Structural Mutant M2 (FlexBuffers FBT_STRING VerifyTerminator)",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/flexbuffers.h"
+  ],
+  "patch": "patches/M2.diff",
+  "patch_sha256": "a558d216eb46fb7d5850596813d805f6d52b289f529914af5744f1dc0a053412",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Mutants.M2.buggy_not_safe",
+  "expected_witness_token": "WITNESS_M2_FLEX_STRING_TERMINATOR_BYPASS",
+  "description": "Mutant M2: omit VerifyTerminator(String(p, r.byte_width_)) for FBT_STRING in flexbuffers::Verifier::VerifyRef (include/flatbuffers/flexbuffers.h)."
+}

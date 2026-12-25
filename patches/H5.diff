@@ -1,0 +1,30 @@
+--- a/include/flatbuffers/verifier.h
++++ b/include/flatbuffers/verifier.h
+@@ -136,10 +136,9 @@
+   // Verify a pointer (may be NULL) to string.
+   bool VerifyString(const String* const str) const {
+     size_t end;
+-    return !str || (VerifyVectorOrString<uoffset_t>(
+-                        reinterpret_cast<const uint8_t*>(str), 1, &end) &&
+-                    Verify(end, 1) &&           // Must have terminator
+-                    Check(buf_[end] == '\0'));  // Terminating byte must be 0.
++    // REVERTED H5 Clause 1 (PR #7438): omit Verify(end, 1) && buf_[end] == '\0'.
++    return !str || VerifyVectorOrString<uoffset_t>(
++                       reinterpret_cast<const uint8_t*>(str), 1, &end);
+   }
+ 
+   // Common code between vectors and strings.
+--- a/include/flatbuffers/flexbuffers.h
++++ b/include/flatbuffers/flexbuffers.h
+@@ -1975,9 +1975,10 @@
+ 
+   bool VerifyKey(const uint8_t* p) {
+     FLEX_CHECK_VERIFIED(p, PackedType(BIT_WIDTH_8, FBT_KEY));
++    // REVERTED H5 Clause 2 (pre-PR #9072): accept unterminated key at EOF.
+     while (p < buf_ + size_)
+       if (!*p++) return true;
+-    return false;
++    return true;
+   }
+ 
+ #undef FLEX_CHECK_VERIFIED

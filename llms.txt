@@ -1,0 +1,18 @@
+# FlatBuffersCodeCert — Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Verification of google/flatbuffers (v26.12.11)
+> Real-code verification & 10/10 BugInjection suite for google/flatbuffers v26.12.11 (2dd7856f43061de02fae4f41470149fe108dd1b8, Apache-2.0), consuming verbatim ConstellationCore v1.7.0 (7/13 pillars: MemLayout, ByteSec, BugCert, Protocol, WireJson, CertComb, PairwiseWitness; 37 refs).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., or FlatBuffers maintainers.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 47 positive modules (46 project + 1 vendored `ConstellationCoreSingle.lean` v1.7.0, 111/111 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 102 project public theorems (82 `[]`, 20 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 344 canon = 446 total
+- Palomar `lean/Challenge.lean`: 25 `example`s, 44 `#guard_msgs` pins (28 `[]`, 16 `[propext]`)
+- Live C++17 ASan+UBSan parity (`v26.12.11`, clang++ 18.1.3): 200/200 vectors (100 accept / 100 reject, `r = 1.0`, `max_abs_drift = 0.0`, `PASS_EXACT_PARITY`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`, 0 `extern "C"`)
+- `BugInjection/` & TempDir CVE-reintro: 10/10 disproved (`0 sorry`) & 10/10 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`; H1-H8 + M1-M2; 2/2 clauses on H5-H8)
+- Anti-Goodhart Dual TCB (55 files, 0-LOC delta vs `rc`): Tier-1 92 LOC (`2.1470% <= 5.00%` of 4,285 owned LOC) + Tier-2 560 + Proofs 1,492 + Host 2,141 = 4,285; + 4,806 vendor excl. = 9,091 full (`1.0120%`, `boundary_loc = 0`)
+- Controls & exports: 8/8 lowercase `lean/neg/neg_01..08.lean` fail (`rc = 1`); 14/14 self-tests; 31 pinned headers; 10 HF v1.4 rows (`language: "cpp"`) + 4 disjoint Harbor 1.3 seeds (`seed-r1..r4`)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/FlatBuffersCodeCert/Spec/SecuritySpec.lean`: Palomar pins (25 examples, 44 pins) & 92-LOC Tier-1 spec (`H1`-`H8`, `M1`-`M2`)
+- `cpp_harness/golden_vectors_parity.cpp`: Header-only C++17 ASan+UBSan parity & witness oracle (0 `extern "C"`)
+- `docs/REPORT.md`, `docs/TRUSTED_BASE.md`, `SECURITY.md`: Technical report, Dual-TCB audit & disclosure policy
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`: Deterministic verifier & Palomar v0.4 metadata

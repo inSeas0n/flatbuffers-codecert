@@ -1,0 +1,18 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "H4",
+  "category": "Historical",
+  "advisory_id": "FB-PR-7304-7490",
+  "pr_ref": "PR #7304 / PR #7490 / PR #9081 class",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/verifier.h"
+  ],
+  "patch": "patches/H4.diff",
+  "patch_sha256": "dcdc5b95ec642298ec7284e4199897f817d74eeb3afca2d79b283267a9527a49",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Historical.H4.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H4_VECTOR_MUL_OVERFLOW",
+  "description": "Revert size < opts_.max_size / elem_size division guard and narrow byte_size to 32-bit LenT in VerifyVectorOrString (include/flatbuffers/verifier.h)."
+}

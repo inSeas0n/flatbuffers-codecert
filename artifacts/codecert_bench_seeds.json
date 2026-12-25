@@ -1,0 +1,59 @@
+{
+  "schema_version": "codecert-bench-seeds-v1.3",
+  "repo": "flatbuffers-codecert",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "holdout_only": true,
+  "hf_export_overlap_count": 0,
+  "seeds": [
+    {
+      "seed_id": "seed-r1-flatbuffers-size-verifier-computed-size",
+      "ghsa_id": null,
+      "pillar": "r1_patch_guard_size_verifier",
+      "target_files": [
+        "include/flatbuffers/verifier.h"
+      ],
+      "symbols": [
+        "SizeVerifier::GetComputedSize"
+      ],
+      "description": "Verify SizeVerifier::GetComputedSize() upper-bound alignment overflow and size > size_ fail-closed zero return in include/flatbuffers/verifier.h."
+    },
+    {
+      "seed_id": "seed-r2-flatbuffers-flexbuffers-verify-keys-underflow",
+      "ghsa_id": null,
+      "pillar": "r2_spec_gaming_disproof_flexbuffers_keys",
+      "target_files": [
+        "include/flatbuffers/flexbuffers.h"
+      ],
+      "symbols": [
+        "flexbuffers::Verifier::VerifyKeys"
+      ],
+      "description": "Verify flexbuffers::Verifier::VerifyKeys() 3-prefix-field underflow guard before reading the map key vector offset in include/flatbuffers/flexbuffers.h."
+    },
+    {
+      "seed_id": "seed-r3-flatbuffers-verify-nested-flatbuffer",
+      "ghsa_id": null,
+      "pillar": "r3_policy_guard_nested_flatbuffer",
+      "target_files": [
+        "include/flatbuffers/verifier.h"
+      ],
+      "symbols": [
+        "VerifierTemplate::VerifyNestedFlatBuffer"
+      ],
+      "description": "Verify VerifierTemplate::VerifyNestedFlatBuffer() FLATBUFFERS_MIN_BUFFER_SIZE and check_nested_flatbuffers fail-closed enforcement in include/flatbuffers/verifier.h."
+    },
+    {
+      "seed_id": "seed-r4-flatbuffers-verify-alignment-requirements",
+      "ghsa_id": null,
+      "pillar": "r4_alignment_layout_guard",
+      "target_files": [
+        "include/flatbuffers/base.h",
+        "include/flatbuffers/flatbuffer_builder.h"
+      ],
+      "symbols": [
+        "flatbuffers::VerifyAlignmentRequirements"
+      ],
+      "description": "Verify VerifyAlignmentRequirements() power-of-two and FLATBUFFERS_MAX_ALIGNMENT (32) bounds across include/flatbuffers/base.h and flatbuffer_builder.h."
+    }
+  ]
+}

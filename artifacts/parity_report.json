@@ -1,0 +1,31 @@
+{
+  "schema_version": "flatbuffers-parity-report-v1",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "compiler": "clang++ -std=c++17 -O1 -g -fsanitize=address,undefined",
+  "total_vectors": 200,
+  "checked_vectors": 200,
+  "accept_vectors": 100,
+  "reject_vectors": 100,
+  "matches": 200,
+  "mismatches": 0,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "verdict": "PASS_EXACT_PARITY",
+  "embargo_status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "per_invariant": {
+    "H1": {"total": 20, "matches": 20},
+    "H2": {"total": 20, "matches": 20},
+    "H3": {"total": 20, "matches": 20},
+    "H4": {"total": 20, "matches": 20},
+    "H5": {"total": 20, "matches": 20},
+    "H6": {"total": 20, "matches": 20},
+    "H7": {"total": 20, "matches": 20},
+    "H8": {"total": 20, "matches": 20},
+    "M1": {"total": 20, "matches": 20},
+    "M2": {"total": 20, "matches": 20}
+  },
+  "passed": true
+}

@@ -1,0 +1,59 @@
+{
+  "title": "FlatBuffersCodeCert: Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Real-Code Formal Verification Suite for google/flatbuffers (v26.12.11)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>google/flatbuffers</code> pinned read-only at release tag <code>v26.12.11</code> (commit <code>2dd7856f43061de02fae4f41470149fe108dd1b8</code>, <code>Apache-2.0</code>). Consuming verbatim vendored <code>ConstellationCore v1.7.0</code> across 7/13 core pillars (<code>MemLayout</code>, <code>ByteSec</code>, <code>BugCert</code>, <code>Protocol</code>, <code>WireJson</code>, <code>CertComb</code>, <code>PairwiseWitness</code>; 37 canon refs), <code>FlatBuffersCodeCert</code> formalizes eight already-patched FlatBuffers/FlexBuffers verifier and builder bug classes (<code>H1</code>–<code>H8</code>) plus two structural mutants (<code>M1</code> vtable alignment, <code>M2</code> FlexBuffers <code>FBT_STRING</code> terminator).</p><p>Across 47 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (46 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 111/111 Lake jobs), the campaign establishes <strong>102</strong> audited project-owned public theorems (<strong>82</strong> zero-axiom <code>[]</code>, <strong>20</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>344</strong> vendored canon theorems (<strong>446</strong> public theorems total), <strong>25</strong> anonymous headline restatements with <strong>44</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code>, <strong>8/8</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>200/200</strong> live header-only C++17 ASan+UBSan differential parity vectors (100 accept / 100 reject, <code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, <code>max_abs_drift = 0.0</code>, <code>PASS_EXACT_PARITY</code>, 0 <code>extern &quot;C&quot;</code>), and <strong>10/10</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>2.1470%</strong> (92 / 4,285 project-owned LOC; 4-strata disjoint sum 92 + 560 + 1,492 + 2,141 = 4,285 LOC excluding 4,806 code LOC vendored canon; 5-strata full-repo total 9,091 LOC, ratio 1.0120%; 0-LOC delta vs <code>rc trust-audit boundary</code> with <code>boundary_loc = 0</code>).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh). Not affiliated with, endorsed by, or sponsored by Google LLC, Google DeepMind, Alphabet Inc., or the FlatBuffers maintainers. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "flatbuffers",
+    "flexbuffers",
+    "C++17",
+    "ASan",
+    "UBSan",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25640207",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25552920",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25638771",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/google/flatbuffers",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+--- a/include/flatbuffers/vector_downward.h
++++ b/include/flatbuffers/vector_downward.h
+@@ -172,7 +172,8 @@
+ 
+   // The size of the buffer part of the vector that is currently unused.
+   SizeT unused_buffer_size() const {
+-    return static_cast<SizeT>(cur_ - scratch_);
++    // REVERTED H8 Clause 1: ignore scratch_ in unused_buffer_size().
++    return static_cast<SizeT>(cur_ - buf_);
+   }
+ 
+   // The size of the scratch part of the vector.
+--- a/include/flatbuffers/flatbuffer_builder.h
++++ b/include/flatbuffers/flatbuffer_builder.h
+@@ -1291,8 +1291,7 @@
+   FlatBufferBuilderImpl& operator=(const FlatBufferBuilderImpl&);
+ 
+   void Finish(uoffset_t root, const char* file_identifier, bool size_prefix) {
+-    // A buffer can only be finished once. To reuse a builder use `clear()`.
+-    FLATBUFFERS_ASSERT(!finished);
++    // REVERTED H8 Clause 2: omit single-Finish assertion.
+ 
+     NotNested();
+     buf_.clear_scratch();

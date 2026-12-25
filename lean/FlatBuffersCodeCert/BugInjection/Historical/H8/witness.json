@@ -1,0 +1,19 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "H8",
+  "category": "Historical",
+  "advisory_id": "FB-PR-7883-8591",
+  "pr_ref": "e5fc3b16 / PR #7883 / PR #8591",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/vector_downward.h",
+    "include/flatbuffers/flatbuffer_builder.h"
+  ],
+  "patch": "patches/H8.diff",
+  "patch_sha256": "a4dbb6e7bf07e64478fdf0a6488e3eb17c299cfc6c09eff46513d2c0314cc55c",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Historical.H8.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H8_BUILDER_SCRATCH_COLLISION",
+  "description": "Revert scratch-aware unused_buffer_size() in vector_downward.h and single-Finish assert in flatbuffer_builder.h."
+}

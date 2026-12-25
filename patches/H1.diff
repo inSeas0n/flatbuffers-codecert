@@ -1,0 +1,12 @@
+--- a/include/flatbuffers/verifier.h
++++ b/include/flatbuffers/verifier.h
+@@ -196,7 +196,8 @@
+                           sizeof(voffset_t))))
+       return false;
+     const auto vsize = ReadScalar<voffset_t>(buf_ + vtableo);
+-    return Check((vsize & 1) == 0) && Verify(vtableo, vsize);
++    // REVERTED H1 (PR #7018/#7438): omit Verify(vtableo, vsize) full vtable range check.
++    return Check((vsize & 1) == 0);
+   }
+ 
+   template <typename T>

@@ -1,0 +1,18 @@
+{
+  "schema_version": "flatbuffers-bug-witness-v1",
+  "bug_id": "H7",
+  "category": "Historical",
+  "advisory_id": "FB-PR-7440-7957",
+  "pr_ref": "PR #7440 / PR #7957 / PR #9196 class",
+  "upstream_repo": "https://github.com/google/flatbuffers",
+  "upstream_tag": "v26.12.11",
+  "upstream_commit": "2dd7856f43061de02fae4f41470149fe108dd1b8",
+  "target_files": [
+    "include/flatbuffers/verifier.h"
+  ],
+  "patch": "patches/H7.diff",
+  "patch_sha256": "be2d0ea3c79eab5c65609e3abc97c288ae9619bd10d17806766f87de158fdbbb",
+  "lean_disproof_theorem": "FlatBuffersCodeCert.BugInjection.Historical.H7.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H7_ROOT_MIN_SIZE_OR_PREFIX_BYPASS",
+  "description": "Revert FLATBUFFERS_MIN_BUFFER_SIZE and size-prefix bounds checks in VerifyBufferFromStart / VerifySizePrefixedBuffer (include/flatbuffers/verifier.h)."
+}

@@ -1,0 +1,13 @@
+--- a/include/flatbuffers/flexbuffers.h
++++ b/include/flatbuffers/flexbuffers.h
+@@ -2027,8 +2027,8 @@
+       case FBT_BLOB:
+         return VerifyVector(r, p, FBT_UINT);
+       case FBT_STRING:
+-        return VerifyVector(r, p, FBT_UINT) &&
+-               VerifyTerminator(String(p, r.byte_width_));
++        // MUTANT M2: omit VerifyTerminator check for FBT_STRING.
++        return VerifyVector(r, p, FBT_UINT);
+       case FBT_VECTOR_INT2:
+       case FBT_VECTOR_UINT2:
+       case FBT_VECTOR_FLOAT2:
