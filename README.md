@@ -8,6 +8,8 @@
 
 # FlatBuffersCodeCert (`v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25642343.svg)](https://doi.org/10.5281/zenodo.25642343)
+
 **Pure-`Init` Lean `4.37.0` & Live Header-Only C++17 ASan+UBSan Real-Code Formal Verification Suite for [`google/flatbuffers@v26.12.11`](https://github.com/google/flatbuffers/tree/v26.12.11)**
 
 > **Attribution & Non-Affiliation:** Authored by **Jordan D. Endres** (Independent Researcher, Madison, WI; ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X); [jordanendres.com](https://jordanendres.com)) with AI assistance from Antigravity (`Gemini 4 Neon (XHigh)`). Independent personal research; not affiliated with, endorsed by, or sponsored by Google LLC, Google DeepMind, Alphabet Inc., Springer Nature / Nature Portfolio, or the FlatBuffers maintainers.

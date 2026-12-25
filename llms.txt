@@ -1,6 +1,7 @@
 # FlatBuffersCodeCert — Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Verification of google/flatbuffers (v26.12.11)
 > Real-code verification & 10/10 BugInjection suite for google/flatbuffers v26.12.11 (2dd7856f43061de02fae4f41470149fe108dd1b8, Apache-2.0), consuming verbatim ConstellationCore v1.7.0 (7/13 pillars: MemLayout, ByteSec, BugCert, Protocol, WireJson, CertComb, PairwiseWitness; 37 refs).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., or FlatBuffers maintainers.
+> DOI (v1.0.0): https://doi.org/10.5281/zenodo.25642343 (Concept 25642342)
 
 ## Verified Metrics (0 B GPU)
 - Lean 4.37.0 (`lake_dir = "lean"`): 47 positive modules (46 project + 1 vendored `ConstellationCoreSingle.lean` v1.7.0, 111/111 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
