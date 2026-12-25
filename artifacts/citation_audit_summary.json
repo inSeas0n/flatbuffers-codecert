@@ -1,0 +1,83 @@
+{
+  "schema_version": "flatbuffers-citation-audit-summary-v1",
+  "manuscript": "docs/REPORT.md",
+  "parse_model": "gemini-4-neon-xhigh",
+  "compare_model": "gemini-4-neon-xhigh",
+  "claim_model": "gemini-4-neon-xhigh",
+  "ok": true,
+  "status": "OK",
+  "total_references": 6,
+  "verified_count": 6,
+  "correct_count": 3,
+  "software_and_archive_verified_count": 3,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "skipped_count": 3,
+  "claim_fact_check": {
+    "fulltext_checked_claims": 2,
+    "supported": 2,
+    "inconclusive": 0,
+    "contradicted": 0,
+    "no_fulltext": 125
+  },
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "SKIPPED",
+      "web_verified": true,
+      "matched_source": "web_search",
+      "title": "FlatBuffers: Memory Efficient Serialization Library (tag v26.12.11, commit 2dd7856f43061de02fae4f41470149fe108dd1b8)",
+      "year": "2026",
+      "url": "https://github.com/google/flatbuffers/releases/tag/v26.12.11"
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "openalex_id": "W3178506813",
+      "fulltext_source": "openalex",
+      "claims_supported": 2
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "AddressSanitizer: A Fast Address Sanity Checker",
+      "year": "2012",
+      "openalex_id": "W1878544538"
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Z3: An Efficient SMT Solver",
+      "year": "2008",
+      "doi": "10.1007/978-3-540-78800-3_24",
+      "openalex_id": "W1480909796"
+    },
+    {
+      "ref_id": "ref-5",
+      "status": "SKIPPED",
+      "local_pin_verified": true,
+      "matched_source": "zenodo_doi_pin",
+      "title": "ConstellationCore v1.7.0: Pure-Init Lean 4.37.0 Shared Proof Canon",
+      "year": "2026",
+      "doi": "10.5281/zenodo.25640207",
+      "concept_doi": "10.5281/zenodo.25448872"
+    },
+    {
+      "ref_id": "ref-6",
+      "status": "SKIPPED",
+      "web_verified": true,
+      "matched_source": "web_search",
+      "title": "passive-quantum-memory (Palomar minimal-import Challenge.lean and formalization.yaml convention)",
+      "year": "2026",
+      "url": "https://github.com/pmhayden/passive-quantum-memory"
+    }
+  ]
+}
